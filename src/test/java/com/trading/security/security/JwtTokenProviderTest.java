@@ -9,8 +9,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】單元測試 {@link JwtTokenProvider}：簽發內容、竄改失效、roles round-trip。
- * 【技巧】手動 new Provider（固定 256-bit 密鑰），不啟動 Spring。
- * 【概念】與 JWT-001, JWT-002, JWT-003 整合層同一契約：合法 Token 可解析；竄改無效；角色可還原。
+ * <p>【技巧】手動 new Provider（固定 256-bit 密鑰），不啟動 Spring。
+ * <p>【概念】與 JWT-001, JWT-002, JWT-003 整合層同一契約：合法 Token 可解析；竄改無效；角色可還原。
  */
 class JwtTokenProviderTest {
 
@@ -25,7 +25,7 @@ class JwtTokenProviderTest {
 
     /**
      * CASE JWT-001 / AUTH-001 / SEC-001：產生後可驗證並取出 username。
-     * Given: generateToken(alice, ROLE_USER)；When: validate／getUsername；Then: true 且 alice。
+     * <br>Given: generateToken(alice, ROLE_USER)；When: validate／getUsername；Then: true 且 alice。
      */
     @Test
     void JWT_001_generateThenValidate_returnsTrueAndExtractsUsername() {
@@ -37,7 +37,7 @@ class JwtTokenProviderTest {
 
     /**
      * CASE JWT-002 / SEC-002：竄改 Token 尾端 → validate=false（整合層對無效 Token 回 401）。
-     * Given: 合法 Token 改最後兩字元；When: validateToken；Then: false。
+     * <br>Given: 合法 Token 改最後兩字元；When: validateToken；Then: false。
      */
     @Test
     void JWT_002_validateToken_whenTampered_returnsFalse() {
@@ -49,7 +49,7 @@ class JwtTokenProviderTest {
 
     /**
      * CASE JWT-003 / SEC-007：roles claim round-trip，供 ADMIN 授權使用。
-     * Given: USER+ADMIN；When: getRoles；Then: 兩個角色原樣還原。
+     * <br>Given: USER+ADMIN；When: getRoles；Then: 兩個角色原樣還原。
      */
     @Test
     void JWT_003_getRoles_roundTripsAuthorities() {

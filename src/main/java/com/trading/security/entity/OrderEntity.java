@@ -26,9 +26,9 @@ import java.time.Instant;
 
 /**
  * 【職責】映射訂單資料表 {@code orders}，保存下單欄位與審計時間戳。
- * 【技巧】以 JPA 註解定義唯一索引與常查欄位索引，並透過 {@link AuditingEntityListener} 自動填寫建立／更新時間。
- * 【概念】實體只描述持久化結構；商業規則與 API 形狀應留在 Service／DTO，避免 Entity 外洩造成耦合。
- * 【邊界】不含商業規則與 DTO 轉換。
+ * <p>【技巧】以 JPA 註解定義唯一索引與常查欄位索引，並透過 {@link AuditingEntityListener} 自動填寫建立／更新時間。
+ * <p>【概念】實體只描述持久化結構；商業規則與 API 形狀應留在 Service／DTO，避免 Entity 外洩造成耦合。
+ * <p>【邊界】不含商業規則與 DTO 轉換。
  */
 @Entity
 @Table(name = "orders", indexes = {

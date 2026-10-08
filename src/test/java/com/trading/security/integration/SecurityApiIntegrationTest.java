@@ -27,8 +27,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】整合測試 JWT 保護下的訂單 API 與角色授權。
- * 【技巧】MockMvc + H2 + 真實 SecurityFilterChain；ADMIN 以 Repository 種子帳號登入。
- * 【概念】與 ORDER-001, SEC-001 等單元層同一契約：201、401、400、409、404、403、204。
+ * <p>【技巧】MockMvc + H2 + 真實 SecurityFilterChain；ADMIN 以 Repository 種子帳號登入。
+ * <p>【概念】與 ORDER-001, SEC-001 等單元層同一契約：201、401、400、409、404、403、204。
  */
 @Tag("integration")
 @SpringBootTest
@@ -88,7 +88,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-001 / ORDER-001 / JWT-001：已認證建單 201、status=NEW。
-     * Given: 合法 JWT；When: POST /api/v1/orders；Then: 201 且 NEW。
+     * <br>Given: 合法 JWT；When: POST /api/v1/orders；Then: 201 且 NEW。
      */
     @Test
     void SEC_001_createOrder_authenticated_returns201() throws Exception {
@@ -105,7 +105,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-002：無 token 建單 401。
-     * Given: 未帶 Authorization；When: POST /api/v1/orders；Then: 401。
+     * <br>Given: 未帶 Authorization；When: POST /api/v1/orders；Then: 401。
      */
     @Test
     void SEC_002_createOrder_withoutToken_returns401() throws Exception {
@@ -117,7 +117,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE JWT-002：竄改 Token 存取受保護端點 401。
-     * Given: 合法 Token 尾端被改；When: POST /api/v1/orders；Then: 401。
+     * <br>Given: 合法 Token 尾端被改；When: POST /api/v1/orders；Then: 401。
      */
     @Test
     void JWT_002_createOrder_withTamperedToken_returns401() throws Exception {
@@ -133,7 +133,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-003：驗證失敗 400 VALIDATION_FAILED。
-     * Given: 空 clientOrderId 與非法數量；When: 建單；Then: 400。
+     * <br>Given: 空 clientOrderId 與非法數量；When: 建單；Then: 400。
      */
     @Test
     void SEC_003_createOrder_withInvalidBody_returns400() throws Exception {
@@ -150,7 +150,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-004 / ORDER-002：冪等鍵重複 409 DUPLICATE_ORDER。
-     * Given: 同一 clientOrderId 已建單；When: 再 POST；Then: 409。
+     * <br>Given: 同一 clientOrderId 已建單；When: 再 POST；Then: 409。
      */
     @Test
     void SEC_004_createOrder_duplicateClientOrderId_returns409() throws Exception {
@@ -172,7 +172,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE ORDER-003：查無訂單 404 ORDER_NOT_FOUND。
-     * Given: 已認證、不存在的 id；When: GET /api/v1/orders/{id}；Then: 404。
+     * <br>Given: 已認證、不存在的 id；When: GET /api/v1/orders/{id}；Then: 404。
      */
     @Test
     void ORDER_003_getOrder_whenMissing_returns404() throws Exception {
@@ -186,7 +186,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE ORDER-005：已認證列表 200 且含剛建立的訂單。
-     * Given: 已建一筆；When: GET /api/v1/orders；Then: 200 且 content 非空。
+     * <br>Given: 已建一筆；When: GET /api/v1/orders；Then: 200 且 content 非空。
      */
     @Test
     void ORDER_005_listOrders_authenticated_returns200() throws Exception {
@@ -207,7 +207,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-005 / ORDER-004：取消 → CANCELLED。
-     * Given: 已建 NEW 訂單；When: PATCH …/cancel；Then: 200 且 CANCELLED。
+     * <br>Given: 已建 NEW 訂單；When: PATCH …/cancel；Then: 200 且 CANCELLED。
      */
     @Test
     void SEC_005_cancelOrder_setsStatusCancelled() throws Exception {
@@ -228,7 +228,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-006：非 ADMIN 刪除 403。
-     * Given: USER JWT 與自己的訂單；When: DELETE；Then: 403。
+     * <br>Given: USER JWT 與自己的訂單；When: DELETE；Then: 403。
      */
     @Test
     void SEC_006_deleteOrder_asNonAdmin_returns403() throws Exception {
@@ -248,7 +248,7 @@ class SecurityApiIntegrationTest {
 
     /**
      * CASE SEC-007 / JWT-003：ADMIN 刪除 204。
-     * Given: ADMIN Token 與 USER 建立的訂單；When: DELETE；Then: 204。
+     * <br>Given: ADMIN Token 與 USER 建立的訂單；When: DELETE；Then: 204。
      */
     @Test
     void SEC_007_deleteOrder_asAdmin_returns204() throws Exception {

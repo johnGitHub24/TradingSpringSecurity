@@ -19,8 +19,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * 【職責】整合測試註冊／登入 API（H2 + Security Filter）。
- * 【技巧】MockMvc 打真實 DispatcherServlet；fixture 自 docs/test-data 載入。
- * 【概念】與 AUTH-001, AUTH-002, AUTH-003, USER-001 單元層同一契約。
+ * <p>【技巧】MockMvc 打真實 DispatcherServlet；fixture 自 docs/test-data 載入。
+ * <p>【概念】與 AUTH-001, AUTH-002, AUTH-003, USER-001 單元層同一契約。
  */
 @Tag("integration")
 @SpringBootTest
@@ -40,7 +40,7 @@ class AuthIntegrationTest {
 
     /**
      * CASE USER-001：合法註冊回 201。
-     * Given: 未使用的 username；When: POST /api/auth/register；Then: 201。
+     * <br>Given: 未使用的 username；When: POST /api/auth/register；Then: 201。
      */
     @Test
     void USER_001_register_withValidBody_returns201() throws Exception {
@@ -52,7 +52,7 @@ class AuthIntegrationTest {
 
     /**
      * CASE AUTH-001 / JWT-001：登入成功有 token。
-     * Given: 已註冊帳號；When: POST /api/auth/login；Then: 200 且 token／username 有值。
+     * <br>Given: 已註冊帳號；When: POST /api/auth/login；Then: 200 且 token／username 有值。
      */
     @Test
     void AUTH_001_login_withValidCredentials_returnsToken() throws Exception {
@@ -73,7 +73,7 @@ class AuthIntegrationTest {
 
     /**
      * CASE AUTH-002：錯誤密碼 401 INVALID_CREDENTIALS。
-     * Given: 已註冊帳號、錯誤密碼；When: login；Then: 401。
+     * <br>Given: 已註冊帳號、錯誤密碼；When: login；Then: 401。
      */
     @Test
     void AUTH_002_login_withWrongPassword_returns401() throws Exception {
@@ -91,7 +91,7 @@ class AuthIntegrationTest {
 
     /**
      * CASE AUTH-003：重複註冊 409 USERNAME_EXISTS。
-     * Given: 同一 username 已註冊；When: 再次 register；Then: 409。
+     * <br>Given: 同一 username 已註冊；When: 再次 register；Then: 409。
      */
     @Test
     void AUTH_003_register_duplicateUsername_returns409() throws Exception {

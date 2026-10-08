@@ -11,7 +11,7 @@ import java.nio.file.Paths;
 /**
  * 測試輔助：自 {@code docs/test-data} 載入 JSON fixture。
  * <p>
- * 僅供測試使用；不參與正式執行路徑。
+ * <br>僅供測試使用；不參與正式執行路徑。
  */
 public final class SecurityTestFixtures {
 

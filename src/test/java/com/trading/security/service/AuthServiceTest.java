@@ -27,8 +27,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】單元測試 {@link AuthService}：註冊委派、登入簽發 JWT、錯誤帳密向上拋出。
- * 【技巧】Mock AuthenticationManager／JwtTokenProvider／UserService，不啟動 Filter Chain。
- * 【概念】與 AUTH-001, AUTH-002, USER-001 整合層同一契約：成功有 Bearer Token；失敗是 BadCredentials；註冊固定 USER 角色。
+ * <p>【技巧】Mock AuthenticationManager／JwtTokenProvider／UserService，不啟動 Filter Chain。
+ * <p>【概念】與 AUTH-001, AUTH-002, USER-001 整合層同一契約：成功有 Bearer Token；失敗是 BadCredentials；註冊固定 USER 角色。
  */
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
@@ -45,7 +45,7 @@ class AuthServiceTest {
 
     /**
      * CASE USER-001：註冊委派 UserService 並固定 ROLE USER。
-     * Given: 合法 RegisterRequest；When: register；Then: 以 USER 角色委派，不自行指定 ADMIN。
+     * <br>Given: 合法 RegisterRequest；When: register；Then: 以 USER 角色委派，不自行指定 ADMIN。
      */
     @Test
     void USER_001_register_delegatesToUserServiceWithUserRole() {
@@ -58,7 +58,7 @@ class AuthServiceTest {
 
     /**
      * CASE AUTH-001 / JWT-001：合法認證後回傳 Bearer Token、帳號與角色。
-     * Given: AuthenticationManager 回傳 ROLE_USER；When: login；Then: tokenType=Bearer 且含 username／roles。
+     * <br>Given: AuthenticationManager 回傳 ROLE_USER；When: login；Then: tokenType=Bearer 且含 username／roles。
      */
     @Test
     void AUTH_001_login_authenticatesAndReturnsBearerToken() {
@@ -78,7 +78,7 @@ class AuthServiceTest {
 
     /**
      * CASE AUTH-002：帳密錯誤時 BadCredentialsException 不在 Service 被吞掉。
-     * Given: authenticate 拋 BadCredentialsException；When: login；Then: 同一例外向上傳（整合層對應 401）。
+     * <br>Given: authenticate 拋 BadCredentialsException；When: login；Then: 同一例外向上傳（整合層對應 401）。
      */
     @Test
     void AUTH_002_badCredentials_propagates() {

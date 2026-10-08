@@ -20,8 +20,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】單元測試 {@link JwtAuthenticationFilter}：無 Token／無效 Token 不寫入 Context；合法 Bearer 寫入角色。
- * 【技巧】Mock Servlet 與 {@link JwtTokenProvider}，直接呼叫 {@code doFilterInternal}。
- * 【概念】與 SEC-002, JWT-002, SEC-006 整合層同一契約：沒有有效認證時後續授權會 401 或 403；USER 不含 ADMIN。
+ * <p>【技巧】Mock Servlet 與 {@link JwtTokenProvider}，直接呼叫 {@code doFilterInternal}。
+ * <p>【概念】與 SEC-002, JWT-002, SEC-006 整合層同一契約：沒有有效認證時後續授權會 401 或 403；USER 不含 ADMIN。
  */
 @ExtendWith(MockitoExtension.class)
 class JwtAuthenticationFilterTest {
@@ -50,7 +50,7 @@ class JwtAuthenticationFilterTest {
 
     /**
      * CASE SEC-002：沒有 Authorization Header 時不建立認證。
-     * Given: Header 為 null；When: doFilterInternal；Then: Context 為空且繼續 FilterChain（整合層 401）。
+     * <br>Given: Header 為 null；When: doFilterInternal；Then: Context 為空且繼續 FilterChain（整合層 401）。
      */
     @Test
     void SEC_002_doFilter_withoutAuthorizationHeader_leavesContextEmpty() throws Exception {
@@ -65,7 +65,7 @@ class JwtAuthenticationFilterTest {
 
     /**
      * CASE JWT-002 / SEC-002：無效 Token 不寫入 SecurityContext。
-     * Given: Bearer 但 validate=false；When: filter；Then: 認證仍為 null（整合層 401）。
+     * <br>Given: Bearer 但 validate=false；When: filter；Then: 認證仍為 null（整合層 401）。
      */
     @Test
     void JWT_002_doFilter_whenTokenInvalid_leavesContextEmpty() throws Exception {
@@ -80,7 +80,7 @@ class JwtAuthenticationFilterTest {
 
     /**
      * CASE JWT-001 / SEC-001：合法 Bearer 寫入 username 與 ROLE_USER。
-     * Given: validate=true 且 roles=ROLE_USER；When: filter；Then: SecurityContext 有 alice／USER。
+     * <br>Given: validate=true 且 roles=ROLE_USER；When: filter；Then: SecurityContext 有 alice／USER。
      */
     @Test
     void JWT_001_doFilter_whenValidBearer_setsAuthentication() throws Exception {
@@ -100,7 +100,7 @@ class JwtAuthenticationFilterTest {
 
     /**
      * CASE SEC-006：USER Token 不含 ROLE_ADMIN（整合層非 ADMIN 刪除 403）。
-     * Given: roles 僅 ROLE_USER；When: filter；Then: authorities 不含 ROLE_ADMIN。
+     * <br>Given: roles 僅 ROLE_USER；When: filter；Then: authorities 不含 ROLE_ADMIN。
      */
     @Test
     void SEC_006_doFilter_whenUserToken_doesNotGrantAdmin() throws Exception {

@@ -18,9 +18,9 @@ import java.util.List;
 
 /**
  * 【職責】從 Authorization Header 解析 Bearer JWT，驗證後寫入 SecurityContext。
- * 【技巧】繼承 {@link OncePerRequestFilter}，確保每個請求只執行一次，並在通過後繼續過濾鏈。
- * 【概念】無狀態 API 以過濾器重建認證上下文，取代伺服器 Session；無效 Token 不在此強制 401，交由後續授權規則處理。
- * 【邊界】不簽發 Token，也不負責 401／403 回應內容。
+ * <p>【技巧】繼承 {@link OncePerRequestFilter}，確保每個請求只執行一次，並在通過後繼續過濾鏈。
+ * <p>【概念】無狀態 API 以過濾器重建認證上下文，取代伺服器 Session；無效 Token 不在此強制 401，交由後續授權規則處理。
+ * <p>【邊界】不簽發 Token，也不負責 401／403 回應內容。
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

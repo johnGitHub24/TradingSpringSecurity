@@ -25,8 +25,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】單元測試 {@link UserService}：註冊雜湊密碼、帳號衝突、載入 UserDetails。
- * 【技巧】Mock Repository 與 PasswordEncoder，不啟動 JPA／Security Filter。
- * 【概念】與 USER-001, AUTH-003 整合層同一契約：成功寫入雜湊；重複帳號拋衝突（HTTP 409）。
+ * <p>【技巧】Mock Repository 與 PasswordEncoder，不啟動 JPA／Security Filter。
+ * <p>【概念】與 USER-001, AUTH-003 整合層同一契約：成功寫入雜湊；重複帳號拋衝突（HTTP 409）。
  */
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -41,7 +41,7 @@ class UserServiceTest {
 
     /**
      * CASE USER-001：帳號可用時編碼密碼並儲存 USER 角色。
-     * Given: existsByUsername=false、encoder 回 encoded；When: register；Then: 持久化雜湊而非明文。
+     * <br>Given: existsByUsername=false、encoder 回 encoded；When: register；Then: 持久化雜湊而非明文。
      */
     @Test
     void USER_001_register_whenUsernameAvailable_encodesPasswordAndSaves() {
@@ -64,7 +64,7 @@ class UserServiceTest {
 
     /**
      * CASE AUTH-003：重複 username 拋 UsernameAlreadyExistsException 且不 save。
-     * Given: existsByUsername=true；When: register；Then: 衝突例外（整合層 409 USERNAME_EXISTS）。
+     * <br>Given: existsByUsername=true；When: register；Then: 衝突例外（整合層 409 USERNAME_EXISTS）。
      */
     @Test
     void AUTH_003_register_whenUsernameExists_throwsUsernameAlreadyExists() {
@@ -78,7 +78,7 @@ class UserServiceTest {
 
     /**
      * CASE USER-001 / JWT-003：載入使用者時把領域角色轉成 ROLE_ 前綴。
-     * Given: 既有 USER+ADMIN；When: loadUserByUsername；Then: authorities 含 ROLE_USER 與 ROLE_ADMIN。
+     * <br>Given: 既有 USER+ADMIN；When: loadUserByUsername；Then: authorities 含 ROLE_USER 與 ROLE_ADMIN。
      */
     @Test
     void USER_001_loadUserByUsername_whenFound_returnsUserDetailsWithRoles() {

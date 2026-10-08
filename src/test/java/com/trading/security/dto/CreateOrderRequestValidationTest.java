@@ -16,8 +16,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】單元測試 {@link CreateOrderRequest} 的 Bean Validation 約束。
- * 【技巧】純 Jakarta Validator（無 Spring 容器）。
- * 【概念】與 SEC-003 整合層同一契約：非法欄位在進 Service 前被拒（HTTP 400 VALIDATION_FAILED）。
+ * <p>【技巧】純 Jakarta Validator（無 Spring 容器）。
+ * <p>【概念】與 SEC-003 整合層同一契約：非法欄位在進 Service 前被拒（HTTP 400 VALIDATION_FAILED）。
  */
 class CreateOrderRequestValidationTest {
 
@@ -42,7 +42,7 @@ class CreateOrderRequestValidationTest {
 
     /**
      * CASE ORDER-001 / SEC-001：合法請求無違規。
-     * Given: 完整合法欄位；When: validate；Then: violations 為空。
+     * <br>Given: 完整合法欄位；When: validate；Then: violations 為空。
      */
     @Test
     void ORDER_001_validRequest_hasNoViolations() {
@@ -52,7 +52,7 @@ class CreateOrderRequestValidationTest {
 
     /**
      * CASE SEC-003：空白 clientOrderId 與非正數 quantity／price 有違規。
-     * Given: 空冪等鍵且 quantity／price 非法；When: validate；Then: 對應欄位違規（整合層 400）。
+     * <br>Given: 空冪等鍵且 quantity／price 非法；When: validate；Then: 對應欄位違規（整合層 400）。
      */
     @Test
     void SEC_003_invalidBody_hasViolations() {

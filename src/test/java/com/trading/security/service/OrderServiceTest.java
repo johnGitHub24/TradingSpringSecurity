@@ -32,8 +32,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * 【職責】單元測試 {@link OrderService}：建單、冪等、查詢、取消、刪除。
- * 【技巧】Mock OrderRepository，不斷言 HTTP 狀態（由整合層覆蓋）。
- * 【概念】與 ORDER-001, SEC-001 等整合層同一契約：NEW、409 重複、404 不存在、CANCELLED、刪除成功。
+ * <p>【技巧】Mock OrderRepository，不斷言 HTTP 狀態（由整合層覆蓋）。
+ * <p>【概念】與 ORDER-001, SEC-001 等整合層同一契約：NEW、409 重複、404 不存在、CANCELLED、刪除成功。
  */
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
@@ -59,7 +59,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-001 / SEC-001：合法建單持久化且 status=NEW。
-     * Given: clientOrderId 未使用；When: createOrder；Then: 回傳 id 與 NEW（整合層 201）。
+     * <br>Given: clientOrderId 未使用；When: createOrder；Then: 回傳 id 與 NEW（整合層 201）。
      */
     @Test
     void ORDER_001_createOrder_givenValidRequest_persistsWithStatusNew() {
@@ -80,7 +80,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-002 / SEC-004：重複 clientOrderId 拋 DuplicateOrderException 且不 save。
-     * Given: existsByClientOrderId=true；When: createOrder；Then: 衝突例外（整合層 409 DUPLICATE_ORDER）。
+     * <br>Given: existsByClientOrderId=true；When: createOrder；Then: 衝突例外（整合層 409 DUPLICATE_ORDER）。
      */
     @Test
     void ORDER_002_createOrder_givenDuplicateClientOrderId_throwsAndDoesNotSave() {
@@ -94,7 +94,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-003：查無訂單拋 OrderNotFoundException。
-     * Given: findById 空；When: getOrder；Then: 不存在例外（整合層 404 ORDER_NOT_FOUND）。
+     * <br>Given: findById 空；When: getOrder；Then: 不存在例外（整合層 404 ORDER_NOT_FOUND）。
      */
     @Test
     void ORDER_003_getOrder_whenNotFound_throwsOrderNotFound() {
@@ -106,7 +106,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-004 / SEC-005：取消既有訂單 → CANCELLED。
-     * Given: status=NEW 的訂單；When: cancelOrder；Then: 儲存後狀態為 CANCELLED（整合層 200）。
+     * <br>Given: status=NEW 的訂單；When: cancelOrder；Then: 儲存後狀態為 CANCELLED（整合層 200）。
      */
     @Test
     void ORDER_004_cancelOrder_whenExists_setsStatusCancelled() {
@@ -123,7 +123,7 @@ class OrderServiceTest {
 
     /**
      * CASE ORDER-005：分頁列表把 Entity 映射為 DTO。
-     * Given: Repository 回一頁一筆；When: listOrders；Then: 內容與分頁中繼資料保留。
+     * <br>Given: Repository 回一頁一筆；When: listOrders；Then: 內容與分頁中繼資料保留。
      */
     @Test
     void ORDER_005_listOrders_mapsEntitiesToDtoPage() {
@@ -139,7 +139,7 @@ class OrderServiceTest {
 
     /**
      * CASE SEC-007：刪除前先確認存在再交給 Repository。
-     * Given: 訂單存在；When: deleteOrder；Then: 呼叫 delete（整合層 ADMIN 204）。
+     * <br>Given: 訂單存在；When: deleteOrder；Then: 呼叫 delete（整合層 ADMIN 204）。
      */
     @Test
     void SEC_007_deleteOrder_whenExists_deletesEntity() {

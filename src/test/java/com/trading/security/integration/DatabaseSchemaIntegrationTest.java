@@ -13,8 +13,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * 【職責】整合測試 H2 schema 含 users／user_roles／orders。
- * 【技巧】以 JdbcTemplate 查 INFORMATION_SCHEMA，驗證 JPA ddl-auto 結果。
- * 【概念】與 DB-001 單元層（Entity @Table 名稱）同一契約。
+ * <p>【技巧】以 JdbcTemplate 查 INFORMATION_SCHEMA，驗證 JPA ddl-auto 結果。
+ * <p>【概念】與 DB-001 單元層（Entity @Table 名稱）同一契約。
  */
 @Tag("integration")
 @SpringBootTest
@@ -26,7 +26,7 @@ class DatabaseSchemaIntegrationTest {
 
     /**
      * CASE DB-001：PUBLIC schema 含 USERS、USER_ROLES、ORDERS。
-     * Given: Spring Boot 已啟動並套用 Entity；When: 查 INFORMATION_SCHEMA；Then: 三表存在。
+     * <br>Given: Spring Boot 已啟動並套用 Entity；When: 查 INFORMATION_SCHEMA；Then: 三表存在。
      */
     @Test
     void DB_001_schema_containsUsersRolesAndOrdersTables() {

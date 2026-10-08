@@ -24,9 +24,9 @@ import java.util.Set;
 
 /**
  * 【職責】映射使用者資料表 {@code users} 及其角色集合。
- * 【技巧】以 {@code @ElementCollection} 將角色存於 {@code user_roles}，並採 EAGER 載入以配合認證查詢。
- * 【概念】密碼欄位存放雜湊而非明文；登入載入與權限轉換由 {@link com.trading.security.service.UserService} 處理。
- * 【邊界】不負責密碼編碼或 JWT 簽發。
+ * <p>【技巧】以 {@code @ElementCollection} 將角色存於 {@code user_roles}，並採 EAGER 載入以配合認證查詢。
+ * <p>【概念】密碼欄位存放雜湊而非明文；登入載入與權限轉換由 {@link com.trading.security.service.UserService} 處理。
+ * <p>【邊界】不負責密碼編碼或 JWT 簽發。
  */
 @Entity
 @Table(name = "users")
