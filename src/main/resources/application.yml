@@ -2,6 +2,9 @@ server:
   port: 8080
 
 spring:
+  # 機密＝.env（EOS security.md §機密與 .env SOP）：optional＝無檔不報錯；OS 環境變數優先於 .env
+  config:
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
   application:
     name: trading-spring-security
 
@@ -34,9 +37,11 @@ spring:
       enabled: true
       path: /h2-console
 
+# A 級機密：JWT 簽章密鑰一律來自 .env／環境變數（無預設值＝缺值即啟動失敗；HS256 至少 32 字元）。
+# 本機：.\scripts\init-env.ps1 產生隨機值；正式環境改 KMS／Secret Manager。
 app:
   jwt:
-    secret: ${JWT_SECRET:change-me-please-a-very-long-development-secret-key-256bit-minimum}
+    secret: ${APP_JWT_SECRET}
     expiration-ms: 3600000
 
 management:

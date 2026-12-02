@@ -11,7 +11,7 @@ spring:
 
 app:
   jwt:
-    secret: test-secret-key-for-junit-only-256bit-minimum-length-padding-xxxxx
+    secret: ${APP_JWT_SECRET}
     expiration-ms: 3600000
 
 # 整合測試不印啟動 URL 框

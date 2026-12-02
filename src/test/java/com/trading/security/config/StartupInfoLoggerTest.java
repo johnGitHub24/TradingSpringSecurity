@@ -59,6 +59,7 @@ class StartupInfoLoggerTest {
         when(env.getProperty("startup.info.auth", Boolean.class, false)).thenReturn(true);
         when(env.getProperty("startup.info.h2", Boolean.class, true)).thenReturn(true);
         when(env.getProperty("startup.info.api-docs", Boolean.class, true)).thenReturn(true);
+        when(env.getProperty("startup.info.probe", Boolean.class, true)).thenReturn(false);
         when(env.getProperty("spring.datasource.url", "jdbc:h2:mem:tradingdb"))
                 .thenReturn("jdbc:h2:mem:tradingdb");
         when(env.getProperty("startup.info.extra-paths[0]")).thenReturn(null);
